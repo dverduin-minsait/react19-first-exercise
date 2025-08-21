@@ -1,17 +1,11 @@
-import { useEffect, useState } from "react";
+import { useContext } from "react";
 import PlayerList from "./player-list";
 import Looser from "./looser";
 import { toast } from "react-toastify";
+import { MyContext, type MyContextType } from "../context";
 
 const Game = () => {
-  const [phase, setPhase] = useState<'setting' | 'results'>('setting');
-  const [players, setPlayers] = useState<string[]>([]);
-
-  useEffect(() => {
-    if(phase === 'setting') {
-      setPlayers([]);
-    }
-  }, [phase]);
+  const {phase, setPhase, players} = useContext(MyContext) as MyContextType;
 
   const changePhase = (phase: 'setting' | 'results'): void => {
     if(players.length === 0) {
@@ -22,7 +16,7 @@ const Game = () => {
   }
   return (
     <>
-      {phase === 'setting' ? <PlayerList players={players} setPlayers={setPlayers}/> : <Looser players={players}/>}
+      {phase === 'setting' ? <PlayerList /> : <Looser />}
       <button onClick={() => changePhase(phase === 'setting' ? 'results' : 'setting')}>
         {phase === 'setting' ? 'See who pays' : 'Play Again'}
       </button>
